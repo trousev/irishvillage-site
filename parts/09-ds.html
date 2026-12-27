@@ -1,0 +1,133 @@
+<section class="page" data-page="ds">
+  <header class="top">
+    <div class="shell top__in">
+      <a class="logo" href="#landing">
+        <span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 10.2V20h13v-9.8"/><path d="M10 20v-5.4h4V20"/></svg></span>
+        <span class="logo__text"><b>Дизайн-система</b><span>Ирландия деревенская · v1</span></span>
+      </a>
+      <nav class="menu"><a href="#landing">Лендинг</a><a href="#post">Пост</a><a href="#archive">Рубрика</a><a href="#afisha">Афиша</a></nav>
+      <a class="btn btn--ghost" href="#landing">Смотреть лендинг</a>
+    </div>
+  </header>
+
+  <div class="shell ds">
+    <p class="eyebrow">Направление: атлантический дневник</p>
+    <h1>Система, по которой собран сайт</h1>
+    <p class="lede" style="max-width:70ch;margin-top:18px">Глубокий петроль — цвет атлантической воды и шифера, торфяной янтарь — свет из окна и лампы в пабе, вереск и мох — холмы и сияние. Заголовки — серифом, как подпись в дневнике; интерфейс — шрифтом без засечек, чтобы читалось в телефоне. Один акцент, одна шкала, три радиуса.</p>
+
+    <div class="ds__grid">
+      <nav class="ds__nav">
+        <a href="#ds-color">01 Цвет</a>
+        <a href="#ds-type">02 Типографика</a>
+        <a href="#ds-space">03 Шаг и радиусы</a>
+        <a href="#ds-comp">04 Компоненты</a>
+        <a href="#ds-pages">05 Карта экранов</a>
+        <a href="#ds-rules">06 Правила</a>
+      </nav>
+
+      <div>
+        <div class="ds__block" id="ds-color">
+          <h2>01 · Цвет</h2>
+          <p>Девять токенов. Петроль — бренд и фон тёмных секций, янтарь — акцент (ссылки, CTA, метки), вереск и мох — только в градиентах и обложках. Аврора — единственный градиент в системе: тонкая полоса-разделитель и подсветка тёмных секций.</p>
+          <div class="swatches">
+            <div class="swatch"><i style="background:#0F3B41"></i><div><b>Петроль</b><code>--p-petrol</code><span>бренд, тёмные секции</span></div></div>
+            <div class="swatch"><i style="background:#08262B"></i><div><b>Атлантика</b><code>--p-petrol-2</code><span>фоны, футер</span></div></div>
+            <div class="swatch"><i style="background:#1E5560"></i><div><b>Мелководье</b><code>--p-petrol-3</code><span>ховеры, ссылки</span></div></div>
+            <div class="swatch"><i style="background:#C97B2C"></i><div><b>Торфяной янтарь</b><code>--p-amber</code><span>акцент, CTA</span></div></div>
+            <div class="swatch"><i style="background:#F7E6D2"></i><div><b>Свет лампы</b><code>--p-amber-3</code><span>подложки меток</span></div></div>
+            <div class="swatch"><i style="background:#6E5A93"></i><div><b>Вереск</b><code>--p-heather</code><span>градиенты, обложки</span></div></div>
+            <div class="swatch"><i style="background:#5E6B48"></i><div><b>Мох</b><code>--p-moss</code><span>теги, природа</span></div></div>
+            <div class="swatch"><i style="background:#F4EFE6"></i><div><b>Известняк</b><code>--p-stone</code><span>фон страниц</span></div></div>
+            <div class="swatch"><i style="background:#161A19"></i><div><b>Чернила</b><code>--p-ink</code><span>текст</span></div></div>
+            <div class="swatch"><i style="background:linear-gradient(90deg,#5E6B48,#3F8A86,#1E5560,#6E5A93)"></i><div><b>Аврора</b><code>--p-aurora</code><span>разделители, подсветка</span></div></div>
+            <div class="swatch"><i style="background:#FFFDF9"></i><div><b>Бумага</b><code>--p-white</code><span>карточки</span></div></div>
+            <div class="swatch"><i style="background:#5C6663"></i><div><b>Приглушённый</b><code>--p-muted</code><span>второй текст</span></div></div>
+          </div>
+        </div>
+
+        <div class="ds__block" id="ds-type">
+          <h2>02 · Типографика</h2>
+          <p>Lora для заголовков: у неё есть кириллица и спокойная дневниковая интонация. Inter для интерфейса и текста. Оверлайны — Inter капслоком с разрядкой 0,2 em, как подпись на конверте.</p>
+          <div class="demo-box">
+            <div class="type-row"><span class="micro">Display · 78/1.08</span><span class="display" style="font-size:56px">Ирландия деревенская</span></div>
+            <div class="type-row"><span class="micro">H1 · 52</span><span class="display" style="font-size:40px">Проблему виз обсудят в парламенте</span></div>
+            <div class="type-row"><span class="micro">H2 · 40</span><span class="display" style="font-size:30px">Где нас послушать</span></div>
+            <div class="type-row"><span class="micro">H3 · 21</span><span class="display" style="font-size:21px">Ирландский киноадвент</span></div>
+            <div class="type-row"><span class="micro">Lede · 19</span><span style="font-size:19px">Катя и Вова: экскурсовод и IT-специалист, которые променяли город на домик в горах.</span></div>
+            <div class="type-row"><span class="micro">Body · 17/1.68</span><span>Краткосрочные визы на посещение родственников рассматривают около года, три из четырёх заявлений получают отказы.</span></div>
+            <div class="type-row"><span class="micro">Small · 14</span><span class="small">2 041 просмотр · обсуждение в Telegram</span></div>
+            <div class="type-row" style="border:0"><span class="micro">Overline · 11.5</span><span class="eyebrow eyebrow--plain">53°33′ с. ш. · Атлантика</span></div>
+          </div>
+        </div>
+
+        <div class="ds__block" id="ds-space">
+          <h2>03 · Шаг и радиусы</h2>
+          <p>Шаг кратен 4: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72 · 96. Вертикальный ритм секций — 72, внутри карточек — 24. Радиусов три: 4 у мелких плашек, 12 у карточек и обложек, 22 у больших панелей, плюс пилюля для кнопок и чипов.</p>
+          <div class="space-row">
+            <div><i style="width:8px;height:8px"></i>8</div>
+            <div><i style="width:12px;height:12px"></i>12</div>
+            <div><i style="width:16px;height:16px"></i>16</div>
+            <div><i style="width:24px;height:24px"></i>24</div>
+            <div><i style="width:32px;height:32px"></i>32</div>
+            <div><i style="width:48px;height:48px"></i>48</div>
+            <div><i style="width:72px;height:72px"></i>72</div>
+          </div>
+          <div class="radii">
+            <div><i style="border-radius:4px"></i>4 · мелкое</div>
+            <div><i style="border-radius:12px"></i>12 · карточка</div>
+            <div><i style="border-radius:22px"></i>22 · панель</div>
+            <div><i style="border-radius:999px"></i>999 · пилюля</div>
+          </div>
+        </div>
+
+        <div class="ds__block" id="ds-comp">
+          <h2>04 · Компоненты</h2>
+          <p>Кнопки, чипы, карточка поста, событие афиши, тема, обложка, цитата. Все построены на токенах: смена палитры — правка одного блока в :root.</p>
+          <div class="demo-box">
+            <div class="stack" style="margin-bottom:22px">
+              <a class="btn" href="#ds-comp">Основная</a>
+              <a class="btn btn--amber" href="#ds-comp">Акцентная</a>
+              <a class="btn btn--ghost" href="#ds-comp">Призрачная</a>
+            </div>
+            <div class="stack" style="margin-bottom:22px">
+              <span class="chip chip--active">Активный</span>
+              <span class="chip">Обычный</span>
+              <span class="chip chip--tag">#фольклор</span>
+              <span class="chip chip--amber">Часовой концерт</span>
+            </div>
+            <div class="stack">
+              <span class="thumb thumb--dawn" style="width:132px;aspect-ratio:4/3"></span>
+              <span class="thumb thumb--sea" style="width:132px;aspect-ratio:4/3"></span>
+              <span class="thumb thumb--bog" style="width:132px;aspect-ratio:4/3"></span>
+              <span class="thumb thumb--heath" style="width:132px;aspect-ratio:4/3"></span>
+              <span class="thumb thumb--night" style="width:132px;aspect-ratio:4/3"></span>
+              <span class="thumb thumb--moss" style="width:132px;aspect-ratio:4/3"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds__block" id="ds-pages">
+          <h2>05 · Карта экранов</h2>
+          <p>Лендинг, страница поста, рубрика с архивом и фильтрами, афиша с прошедшими концертами. Дальше по этой же системе: страница серии (киноадвент с рейтингом), страница «Кто мы», поиск, RSS-лента и страница экскурсий.</p>
+          <div class="grid-4">
+            <a class="post" href="#landing"><span class="micro">01</span><h3>Лендинг</h3></a>
+            <a class="post" href="#post"><span class="micro">02</span><h3>Пост</h3></a>
+            <a class="post" href="#archive"><span class="micro">03</span><h3>Рубрика / архив</h3></a>
+            <a class="post" href="#afisha"><span class="micro">04</span><h3>Афиша</h3></a>
+          </div>
+        </div>
+
+        <div class="ds__block" id="ds-rules">
+          <h2>06 · Правила</h2>
+          <p>Один акцент на экран. Никаких клеверов, радуг и золотых рамок — Ирландия здесь не сувенирная лавка. Аврора появляется редко и тонко. Любая цифра на сайте приходит из данных канала, а не из головы. Фото — тёплые и честные, без фильтров «инстаграм-осень».</p>
+          <div class="stack" style="margin-top:18px">
+            <span class="chip chip--amber">Токен вместо хардкода</span>
+            <span class="chip chip--amber">Сериф для смысла, sans для интерфейса</span>
+            <span class="chip chip--amber">Контраст не ниже AA</span>
+            <span class="chip chip--amber">Радиусы: 4 / 12 / 22</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ирландия деревенская — дизайн-система и лендинг</title>
+<meta name="description" content="Дизайн-система и лендинг для канала «Ирландия деревенская»: Катя и Вова, Коннемара, западное побережье Ирландии.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   Ирландия деревенская — дизайн-система
+   Токены продукта: только :root, только --p-*
+   ================================================================ */
+:root {
+  /* цвет */
+  --p-ink:        #161A19;
+  --p-ink-2:      #2B3230;
+  --p-muted:      #5C6663;
+  --p-petrol:     #0F3B41;
+  --p-petrol-2:   #08262B;
+  --p-petrol-3:   #1E5560;
+  --p-amber:      #C97B2C;
+  --p-amber-2:    #EBB983;
+  --p-amber-3:    #F7E6D2;
+  --p-heather:    #6E5A93;
+  --p-moss:       #5E6B48;
+  --p-stone:      #F4EFE6;
+  --p-stone-2:    #EAE2D5;
+  --p-cream:      #FBF7EF;
+  --p-white:      #FFFDF9;
+  --p-line:       rgba(15, 59, 65, 0.14);
+  --p-line-dark:  rgba(247, 241, 229, 0.18);
+  --p-aurora:     linear-gradient(90deg, #5E6B48 0%, #3F8A86 38%, #1E5560 62%, #6E5A93 100%);
+  --p-glow:       0 26px 60px -34px rgba(8, 38, 43, 0.55);
+  --p-glow-soft:  0 14px 32px -22px rgba(8, 38, 43, 0.45);
+
+  /* шрифт */
+  --p-display: "Lora", "PT Serif", Georgia, serif;
+  --p-text: "Inter", "PT Sans", system-ui, -apple-system, sans-serif;
+
+  /* шкала */
+  --p-0: 2px; --p-1: 4px; --p-2: 8px; --p-3: 12px; --p-4: 16px;
+  --p-5: 24px; --p-6: 32px; --p-7: 48px; --p-8: 72px; --p-9: 96px;
+
+  /* радиусы и линии */
+  --p-r-1: 4px; --p-r-2: 12px; --p-r-3: 22px; --p-r-pill: 999px;
+  --p-hair: 1px solid var(--p-line);
+  --p-hair-dark: 1px solid var(--p-line-dark);
+
+  --p-shell: min(1180px, calc(100% - 48px));
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--p-stone);
+  color: var(--p-ink);
+  font: 400 17px/1.68 var(--p-text);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, .display { font-family: var(--p-display); font-weight: 600; line-height: 1.08; margin: 0; letter-spacing: -0.015em; }
+p { margin: 0 0 1em; }
+a { color: inherit; text-decoration: none; }
+img, svg { max-width: 100%; }
+.grain::before {
+  content: ""; position: fixed; inset: 0; z-index: 999; pointer-events: none; opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+.shell { width: var(--p-shell); margin: 0 auto; }
+
+/* текстовые роли */
+.eyebrow {
+  font-size: 11.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--p-amber); display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: 0.6; }
+.eyebrow--plain::before { display: none; }
+.lede { font-size: 19px; color: var(--p-ink-2); }
+.small { font-size: 14px; color: var(--p-muted); }
+.micro { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-muted); }
+
+/* кнопки */
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 13px 24px; border-radius: var(--p-r-pill);
+  font: 500 15px/1 var(--p-text); letter-spacing: 0.01em;
+  border: 1px solid var(--p-petrol); background: var(--p-petrol); color: var(--p-cream);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.btn:hover { background: var(--p-petrol-3); transform: translateY(-1px); box-shadow: var(--p-glow-soft); }
+.btn--amber { background: var(--p-amber); border-color: var(--p-amber); color: #2A1607; }
+.btn--amber:hover { background: var(--p-amber-2); }
+.btn--ghost { background: transparent; color: var(--p-petrol); }
+.btn--ghost:hover { background: rgba(15, 59, 65, 0.06); color: var(--p-petrol); box-shadow: none; }
+.btn--light { background: transparent; border-color: var(--p-line-dark); color: var(--p-cream); }
+.btn--light:hover { background: var(--p-cream); color: var(--p-petrol-2); }
+
+/* чипы */
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: var(--p-r-pill);
+  font-size: 13px; font-weight: 500; color: var(--p-petrol);
+  background: rgba(15, 59, 65, 0.06); border: 1px solid transparent;
+}
+.chip:hover { border-color: rgba(15, 59, 65, 0.3); }
+.chip--tag { color: var(--p-moss); background: rgba(94, 107, 72, 0.1); }
+.chip--amber { color: #7A4610; background: var(--p-amber-3); }
+.chip--active { background: var(--p-petrol); color: var(--p-cream); }
+
+/* полоса-маркиза */
+.marquee { overflow: hidden; border-top: var(--p-hair); border-bottom: var(--p-hair); background: var(--p-stone-2); }
+.marquee__track { display: flex; gap: 44px; padding: 14px 0; width: max-content; animation: slide 46s linear infinite; }
+.marquee span { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-petrol); white-space: nowrap; }
+.marquee span::after { content: "·"; margin-left: 44px; color: var(--p-amber); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ================================================================
+   Оболочка артефакта (переключатель экранов) — не часть дизайна сайта
+   ================================================================ */
+.switcher {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--p-petrol-2); color: var(--p-cream);
+  border-bottom: 1px solid rgba(247, 241, 229, 0.12);
+}
+.switcher__in { display: flex; align-items: center; gap: 18px; min-height: 52px; }
+.switcher b { font: 600 14px/1 var(--p-display); letter-spacing: 0.01em; }
+.switcher nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.switcher nav a {
+  padding: 7px 14px; border-radius: var(--p-r-pill); font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; color: rgba(251, 247, 239, 0.68);
+}
+.switcher nav a:hover { color: var(--p-cream); background: rgba(247, 241, 229, 0.08); }
+.switcher nav a[aria-current="true"] { background: var(--p-amber); color: #2A1607; }
+.page { display: none; }
+.page.is-on { display: block; }
+
+/* ================================================================
+   Сайт: шапка
+   ================================================================ */
+.top {
+  position: sticky; top: 52px; z-index: 50;
+  background: rgba(244, 239, 230, 0.82); backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: var(--p-hair);
+}
+.top__in { display: flex; align-items: center; gap: 26px; min-height: 76px; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo__mark {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 30% 25%, var(--p-amber-2), var(--p-amber) 55%, #8A4A12);
+  display: grid; place-items: center; color: #2A1607; box-shadow: inset 0 0 0 1px rgba(42, 22, 7, 0.15);
+}
+.logo__mark svg { width: 19px; height: 19px; }
+.logo__text b { font: 600 17px/1.1 var(--p-display); display: block; }
+.logo__text span { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--p-muted); }
+.menu { display: flex; gap: 24px; margin-left: auto; font-size: 14.5px; color: var(--p-ink-2); }
+.menu a { position: relative; padding: 4px 0; }
+.menu a::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px;
+  background: var(--p-amber); transition: right 0.24s ease;
+}
+.menu a:hover::after { right: 0; }
+
+/* ================================================================
+   Сайт: герой
+   ================================================================ */
+.hero { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: var(--p-7); align-items: center; padding: var(--p-9) 0 var(--p-8); }
+.hero h1 { font-size: clamp(46px, 6.1vw, 78px); margin: 18px 0 0; }
+.hero h1 em { font-style: italic; color: var(--p-petrol-3); }
+.hero .lede { max-width: 46ch; margin: 22px 0 0; }
+.hero__actions { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; align-items: center; }
+.hero__stats { display: flex; gap: 40px; margin-top: 44px; padding-top: 24px; border-top: var(--p-hair); }
+.hero__stats b { font: 600 26px/1 var(--p-display); display: block; }
+.hero__stats span { font-size: 13px; color: var(--p-muted); }
+
+.scene {
+  position: relative; aspect-ratio: 5 / 6; border-radius: var(--p-r-3); overflow: hidden;
+  background: linear-gradient(180deg, #07222A 0%, #10404B 22%, #1E5560 38%, #3E837E 47%, #D9A97A 54%, #8A6A79 57%, #1B3F44 63%, #0A262A 100%);
+  box-shadow: var(--p-glow);
+}
+.scene__aurora {
+  position: absolute; inset: -18% -10% 46%; filter: blur(26px); opacity: 0.72;
+  background:
+    radial-gradient(60% 40% at 24% 62%, rgba(120, 214, 176, 0.5), transparent 70%),
+    radial-gradient(50% 36% at 62% 40%, rgba(150, 152, 226, 0.45), transparent 72%),
+    radial-gradient(40% 30% at 84% 66%, rgba(233, 178, 120, 0.35), transparent 70%);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate3d(-3%, 2%, 0) scale(1.06); } }
+.scene__hills {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: #08262B;
+  clip-path: polygon(0 62%, 11% 44%, 24% 58%, 38% 32%, 52% 50%, 66% 26%, 80% 46%, 100% 34%, 100% 100%, 0 100%);
+}
+.scene__hills--far {
+  height: 34%; background: #164A52; opacity: 0.85;
+  clip-path: polygon(0 74%, 14% 58%, 30% 70%, 46% 52%, 62% 66%, 78% 50%, 100% 62%, 100% 100%, 0 100%);
+}
+.scene__water { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(180deg, #0D343A, #061E22); }
+.scene__water::after {
+  content: ""; position: absolute; inset: 0; opacity: 0.5;
+  background: repeating-linear-gradient(180deg, rgba(233, 178, 120, 0.22) 0 1px, transparent 1px 7px);
+  mask-image: radial-gradient(70% 100% at 46% 0%, #000 10%, transparent 72%);
+}
+.scene__caption {
+  position: absolute; left: 18px; bottom: 18px; right: 18px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; color: var(--p-cream);
+}
+.scene__caption b { font: 600 15px/1.2 var(--p-display); display: block; }
+.scene__caption span { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+.scene__note {
+  position: absolute; top: 18px; left: 18px; padding: 7px 12px; border-radius: var(--p-r-pill);
+  background: rgba(6, 30, 34, 0.55); border: 1px solid rgba(247, 241, 229, 0.22);
+  color: var(--p-cream); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+.float-card {
+  position: absolute; right: -26px; bottom: 74px; width: 268px;
+  background: var(--p-white); border-radius: var(--p-r-2); padding: 16px 18px;
+  box-shadow: var(--p-glow); border: var(--p-hair);
+}
+.float-card .micro { color: var(--p-amber); }
+.float-card p { font: 400 14.5px/1.5 var(--p-text); margin: 8px 0 10px; color: var(--p-ink-2); }
+.float-card .small { font-size: 12px; }
+
+/* ================================================================
+   Секции и карточки
+   ================================================================ */
+.section { padding: var(--p-8) 0; }
+.section__head { display: flex; align-items: flex-end; gap: 24px; margin-bottom: 34px; }
+.section__head h2 { font-size: clamp(28px, 3.4vw, 40px); }
+.section__head p { margin: 0 0 6px auto; max-width: 34ch; font-size: 14.5px; color: var(--p-muted); }
+.rule-top { border-top: var(--p-hair); }
+
+.thumb { position: relative; overflow: hidden; border-radius: var(--p-r-2); }
+.thumb--dawn  { background: linear-gradient(165deg, #12333C 0%, #2F6E72 42%, #D9A97A 78%, #6E5A93 100%); }
+.thumb--sea   { background: linear-gradient(165deg, #0A2C33 0%, #1E5560 46%, #4E8E88 100%); }
+.thumb--bog   { background: linear-gradient(165deg, #4A3A22 0%, #8A6A38 48%, #C9A062 100%); }
+.thumb--night { background: linear-gradient(165deg, #061A21 0%, #123B49 50%, #2C5A6B 100%); }
+.thumb--heath { background: linear-gradient(165deg, #3B3550 0%, #6E5A93 52%, #B08C7A 100%); }
+.thumb--moss  { background: linear-gradient(165deg, #2B3524 0%, #5E6B48 55%, #A9A472 100%); }
+.thumb::after {
+  content: ""; position: absolute; inset: 0; opacity: 0.35;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.09) 0 1px, transparent 1px 6px);
+}
+
+.post {
+  display: flex; flex-direction: column; gap: 14px; padding: 22px;
+  background: var(--p-white); border-radius: var(--p-r-3); border: var(--p-hair);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.post:hover { transform: translateY(-3px); box-shadow: var(--p-glow); border-color: rgba(15, 59, 65, 0.24); }
+.post__meta { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--p-muted); }
+.post h3 { font-size: 21px; }
+.post p { margin: 0; font-size: 15px; color: var(--p-ink-2); }
+.post__foot { margin-top: auto; padding-top: 14px; border-top: var(--p-hair); display: flex; gap: 14px; font-size: 12.5px; color: var(--p-muted); }
+.post--lead { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; padding: 0; overflow: hidden; }
+.post--lead .thumb { border-radius: 0; min-height: 340px; }
+.post--lead__body { padding: 34px; display: flex; flex-direction: column; gap: 16px; }
+.post--lead h3 { font-size: clamp(26px, 2.6vw, 34px); }
+.post--lead p { font-size: 16px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+/* темы */
+.topic {
+  display: block; padding: 24px; border-radius: var(--p-r-3); background: var(--p-white);
+  border: var(--p-hair); position: relative; overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.topic:hover { transform: translateY(-3px); box-shadow: var(--p-glow); }
+.topic::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 3px; background: var(--p-aurora);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+}
+.topic:hover::after { transform: scaleX(1); }
+.topic__icon {
+  width: 44px; height: 44px; border-radius: var(--p-r-2); display: grid; place-items: center;
+  background: rgba(15, 59, 65, 0.07); color: var(--p-petrol); margin-bottom: 16px;
+}
+.topic__icon svg { width: 22px; height: 22px; }
+.topic b { font: 600 18px/1.25 var(--p-display); display: block; }
+.topic span { font-size: 14px; color: var(--p-muted); }
+.topic em { display: block; margin-top: 14px; font-style: normal; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-amber); }
+
+/* тёмная витрина серии */
+.dark { background: var(--p-petrol-2); color: var(--p-cream); position: relative; overflow: hidden; }
+.dark::before {
+  content: ""; position: absolute; inset: -30% -10% auto; height: 60%; opacity: 0.5; filter: blur(50px);
+  background: radial-gradient(45% 60% at 30% 60%, rgba(94, 107, 72, 0.75), transparent 70%),
+              radial-gradient(40% 55% at 72% 40%, rgba(110, 90, 147, 0.6), transparent 72%);
+}
+.dark > * { position: relative; }
+.dark .section__head p, .dark .small { color: rgba(251, 247, 239, 0.62); }
+.dark h2 { color: var(--p-cream); }
+.ranks { list-style: none; margin: 0; padding: 0; }
+.ranks li {
+  display: grid; grid-template-columns: 54px 1fr auto; gap: 18px; align-items: center;
+  padding: 15px 0; border-bottom: var(--p-hair-dark);
+}
+.ranks li:first-child { border-top: var(--p-hair-dark); }
+.ranks b { font: 600 22px/1 var(--p-display); color: var(--p-amber-2); }
+.ranks strong { font: 500 16px/1.35 var(--p-text); }
+.ranks span { font-size: 13px; color: rgba(251, 247, 239, 0.6); }
+.poster { aspect-ratio: 2 / 3; border-radius: var(--p-r-2); position: relative; overflow: hidden; border: var(--p-hair-dark); }
+.poster span {
+  position: absolute; left: 12px; bottom: 12px; right: 12px;
+  font: 600 13px/1.3 var(--p-display); color: var(--p-cream);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+
+/* афиша */
+.event {
+  padding: 24px; border-radius: var(--p-r-3); background: var(--p-white); border: var(--p-hair);
+  display: grid; grid-template-columns: 74px 1fr; gap: 20px;
+}
+.event__date {
+  border-right: var(--p-hair); padding-right: 18px; text-align: center;
+}
+.event__date b { display: block; font: 600 34px/1 var(--p-display); color: var(--p-petrol); }
+.event__date span { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-muted); }
+.event h3 { font-size: 19px; margin-bottom: 6px; }
+.event .where { font-size: 13.5px; color: var(--p-muted); }
+.event .row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.event--past { opacity: 0.72; }
+
+/* два голоса */
+.person {
+  border-radius: var(--p-r-3); overflow: hidden; background: var(--p-white); border: var(--p-hair);
+  display: grid; grid-template-columns: 190px 1fr;
+}
+.person__face { position: relative; }
+.person__face i {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 600 44px/1 var(--p-display); color: rgba(251, 247, 239, 0.92);
+}
+.person__body { padding: 28px; }
+.person h3 { font-size: 22px; margin: 6px 0 10px; }
+.person p { font-size: 14.5px; color: var(--p-ink-2); margin: 0; }
+
+/* подписка + футер */
+.subscribe {
+  border-radius: var(--p-r-3); overflow: hidden; background: var(--p-petrol); color: var(--p-cream);
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; padding: 52px;
+}
+.subscribe p { color: rgba(251, 247, 239, 0.72); margin: 14px 0 0; }
+.subscribe h2 { font-size: clamp(26px, 3vw, 36px); }
+.ways { display: flex; flex-wrap: wrap; gap: 12px; }
+.foot { border-top: var(--p-hair); padding: 40px 0 64px; }
+.foot__in { display: flex; gap: 34px; flex-wrap: wrap; align-items: flex-start; font-size: 13.5px; color: var(--p-muted); }
+.foot__in > :last-child { margin-left: auto; text-align: right; }
+.foot strong { color: var(--p-ink); font-weight: 600; }
+.foot a:hover { color: var(--p-amber); }
+
+/* ================================================================
+   Внутренние страницы: пост
+   ================================================================ */
+.crumbs { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--p-muted); padding: 26px 0 0; }
+.crumbs a:hover { color: var(--p-amber); }
+.article { max-width: 720px; margin: 0 auto; padding: var(--p-7) 0 var(--p-8); }
+.article h1 { font-size: clamp(34px, 4.6vw, 52px); margin: 20px 0 0; }
+.article__meta { display: flex; gap: 14px; align-items: center; margin-top: 22px; padding-bottom: 22px; border-bottom: var(--p-hair); font-size: 13px; color: var(--p-muted); }
+.article__body { font-size: 18.5px; line-height: 1.75; }
+.article__body > p:first-of-type::first-letter {
+  font: 600 62px/0.85 var(--p-display); float: left; padding: 6px 12px 0 0; color: var(--p-petrol);
+}
+.article__body h2 { font-size: 27px; margin: 38px 0 14px; }
+.pull {
+  margin: 34px 0; padding: 26px 30px; border-left: 3px solid var(--p-amber);
+  background: var(--p-white); border-radius: 0 var(--p-r-2) var(--p-r-2) 0;
+  font: 400 20px/1.5 var(--p-display); font-style: italic; color: var(--p-petrol);
+}
+.article figure { margin: 34px 0; }
+.article figcaption { font-size: 13px; color: var(--p-muted); margin-top: 10px; }
+.reactions { display: flex; gap: 10px; margin-top: 34px; padding-top: 24px; border-top: var(--p-hair); flex-wrap: wrap; }
+.next-in { margin-top: 46px; }
+
+/* архив */
+.archive__bar { display: flex; gap: 10px; flex-wrap: wrap; padding: 22px 0; border-top: var(--p-hair); border-bottom: var(--p-hair); margin-bottom: 34px; }
+.pager { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 44px; }
+.pager a {
+  min-width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--p-r-pill);
+  border: var(--p-hair); font-size: 14px; color: var(--p-ink-2);
+}
+.pager a:hover { border-color: var(--p-petrol); color: var(--p-petrol); }
+.pager a[aria-current="page"] { background: var(--p-petrol); border-color: var(--p-petrol); color: var(--p-cream); }
+
+/* ================================================================
+   Витрина дизайн-системы
+   ================================================================ */
+.ds { padding: var(--p-7) 0 var(--p-9); }
+.ds h1 { font-size: clamp(38px, 5vw, 60px); }
+.ds__grid { display: grid; grid-template-columns: 220px 1fr; gap: var(--p-7); margin-top: var(--p-7); }
+.ds__nav { position: sticky; top: 132px; align-self: start; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--p-muted); }
+.ds__nav a:hover { color: var(--p-amber); }
+.ds__block { padding: var(--p-6) 0; border-top: var(--p-hair); }
+.ds__block h2 { font-size: 26px; margin-bottom: 6px; }
+.ds__block > p { font-size: 14.5px; color: var(--p-muted); max-width: 70ch; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+.swatch { border-radius: var(--p-r-2); overflow: hidden; border: var(--p-hair); background: var(--p-white); }
+.swatch i { display: block; height: 92px; }
+.swatch div { padding: 12px 14px; }
+.swatch b { display: block; font: 600 13.5px/1.2 var(--p-text); }
+.swatch code { font-size: 12px; color: var(--p-muted); }
+.swatch span { display: block; font-size: 11.5px; color: var(--p-muted); margin-top: 4px; }
+.type-row { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: baseline; padding: 16px 0; border-bottom: var(--p-hair); }
+.type-row .micro { text-align: right; }
+.demo-box { background: var(--p-white); border-radius: var(--p-r-3); border: var(--p-hair); padding: 26px; margin-top: 20px; }
+.stack { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.radii { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 20px; }
+.radii div { text-align: center; font-size: 12px; color: var(--p-muted); }
+.radii i { display: block; width: 92px; height: 92px; background: var(--p-stone-2); border: 1px solid rgba(15, 59, 65, 0.2); margin-bottom: 8px; }
+.space-row { display: flex; gap: 14px; align-items: flex-end; margin-top: 18px; }
+.space-row div { text-align: center; font-size: 11.5px; color: var(--p-muted); }
+.space-row i { display: block; background: var(--p-aurora); margin-bottom: 6px; }
+
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: 1fr; padding-top: var(--p-7); }
+  .float-card { right: 16px; bottom: 16px; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .post--lead { grid-template-columns: 1fr; }
+  .post--lead .thumb { min-height: 240px; }
+  .subscribe { grid-template-columns: 1fr; padding: 34px; }
+  .ds__grid { grid-template-columns: 1fr; }
+  .ds__nav { position: static; flex-direction: row; flex-wrap: wrap; }
+  .swatches { grid-template-columns: repeat(2, 1fr); }
+  .menu { display: none; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .person { grid-template-columns: 1fr; }
+  .person__face { height: 130px; }
+  .section__head { flex-direction: column; align-items: flex-start; }
+  .section__head p { margin: 0; }
+  .ranks li { grid-template-columns: 44px 1fr; }
+  .ranks li span { display: none; }
+  .switcher__in { overflow-x: auto; }
+  .switcher b { display: none; }
+}
+</style>
+</head>
+<body class="grain">
+
+<div class="switcher">
+  <div class="shell switcher__in">
+    <b>Ирландия деревенская · макет</b>
+    <nav>
+      <a href="#landing">Лендинг</a>
+      <a href="#post">Пост</a>
+      <a href="#archive">Рубрика</a>
+      <a href="#afisha">Афиша</a>
+      <a href="#ds">Дизайн-система</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+<section class="page is-on" data-page="landing">
+
+  <header class="top">
+    <div class="shell top__in">
+      <a class="logo" href="#landing">
+        <span class="logo__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 10.2V20h13v-9.8"/><path d="M10 20v-5.4h4V20"/>
+          </svg>
+        </span>
+        <span class="logo__text">
+          <b>Ирландия деревенская</b>
+          <span>Коннемара · с 2020</span>
+        </span>
+      </a>
+      <nav class="menu">
+        <a href="#archive">Посты</a>
+        <a href="#archive">Темы</a>
+        <a href="#landing">Киноадвент</a>
+        <a href="#afisha">Афиша</a>
+        <a href="#landing">О нас</a>
+      </nav>
+      <a class="btn" href="https://t.me/irishvillage">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l5 2 2 6 3.5-4L19 19z"/></svg>
+        Читать в Telegram
+      </a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">53°33′ с. ш. · Атлантика · графство Голуэй</p>
+        <h1>Мы живём<br>в ирландской<br><em>деревне</em></h1>
+        <p class="lede">Катя и Вова: экскурсовод и IT-специалист, которые променяли город на домик в горах. Здесь наши приключения, ирландские традиции, фольклор, музыка, полезные статьи, юмор и северные сияния.</p>
+        <div class="hero__actions">
+          <a class="btn btn--amber" href="https://t.me/irishvillage">Подписаться на канал</a>
+          <a class="btn btn--ghost" href="#archive">Все посты на сайте</a>
+        </div>
+        <div class="hero__stats">
+          <div><b>4 698</b><span>подписчиков в Telegram</span></div>
+          <div><b>5 лет</b><span>дневника в эфире</span></div>
+          <div><b>20</b><span>фильмов в киноадвенте</span></div>
+        </div>
+      </div>
+
+      <div class="scene">
+        <span class="scene__aurora"></span>
+        <span class="scene__hills scene__hills--far"></span>
+        <span class="scene__hills"></span>
+        <span class="scene__water"></span>
+        <span class="scene__note">Кадр из-под наших окон</span>
+        <div class="scene__caption">
+          <span><b>Северное сияние над Коннемарой</b><span>Перевал Коннор, прошлая зима</span></span>
+        </div>
+        <div class="float-card">
+          <span class="micro">Прямо сейчас в канале</span>
+          <p>Проблему долгого ожидания ирландских виз обсудят в парламенте</p>
+          <div class="post__meta" style="padding:0"><span class="chip chip--tag" style="padding:4px 10px">#визародным</span><span>2K просмотров</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee__track">
+      <span>Ирландские традиции</span><span>Фольклор и легенды</span><span>Северные сияния</span><span>Музыка и концерты</span><span>Переезд и визы</span><span>Деревенский быт</span><span>Дороги без обочин</span>
+      <span>Ирландские традиции</span><span>Фольклор и легенды</span><span>Северные сияния</span><span>Музыка и концерты</span><span>Переезд и визы</span><span>Деревенский быт</span><span>Дороги без обочин</span>
+    </div>
+  </div>
+  <section class="section shell" id="posts" style="padding-top:56px">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Свежее в канале</p>
+        <h2>Посты появляются здесь сами</h2>
+      </div>
+      <p>Кросс-постинг из Telegram: текст, фото и видео приезжают на сайт, к каждому посту — своя страница и постоянная ссылка.</p>
+    </div>
+
+    <article class="post post--lead">
+      <div class="thumb thumb--dawn"></div>
+      <div class="post--lead__body">
+        <div class="post__meta"><span class="chip chip--tag">#визародным</span><span>7 декабря</span></div>
+        <h3>Проблему долгого ожидания ирландских виз обсудят в парламенте</h3>
+        <p>Весной мы подали петицию о сроках рассмотрения виз для родственников. Полгода спустя пришло письмо: завтра её обсудят на открытом заседании парламентского комитета. Номер петиции P00064-26 — рассказываем, чем закончится.</p>
+        <div class="post__foot">
+          <span>2K просмотров</span><span>·</span><span>обсуждение в Telegram</span><span>·</span><span>читается 3 минуты</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="grid-4" style="margin-top:22px">
+      <article class="post">
+        <div class="thumb thumb--bog" style="aspect-ratio:16/10"></div>
+        <div class="post__meta"><span class="chip chip--tag">#ирландия</span><span>5 декабря</span></div>
+        <h3>Ирландская журналистика против матрёшек</h3>
+        <p>Расследование The Irish Times про палатку с иконами на ярмарке в Голуэе — и почему комментарии под статьёй удивили даже авторов.</p>
+        <div class="post__foot"><span>1,34K просмотров</span></div>
+      </article>
+      <article class="post">
+        <div class="thumb thumb--moss" style="aspect-ratio:16/10"></div>
+        <div class="post__meta"><span class="chip chip--tag">#полезное</span><span>8 декабря</span></div>
+        <h3>Как бесплатно попасть на ярмарку Gifted в 2027 году</h3>
+        <p>Крупнейшая ярмарка ремёсел и местных производителей в RDS: лайфхак с бесплатным приглашением на следующий год.</p>
+        <div class="post__foot"><span>1,42K просмотров</span></div>
+      </article>
+      <article class="post">
+        <div class="thumb thumb--heath" style="aspect-ratio:16/10"></div>
+        <div class="post__meta"><span class="chip chip--tag">#северное_сияние</span><span>2 декабря</span></div>
+        <h3>Небо наконец расчистилось</h3>
+        <p>Ночь без облаков над Коннемарой: держали камеру на штативе и грелись чаем на веранде. Несколько кадров ушли в подборку месяца.</p>
+        <div class="post__foot"><span>1,28K просмотров</span></div>
+      </article>
+      <article class="post">
+        <div class="thumb thumb--sea" style="aspect-ratio:16/10"></div>
+        <div class="post__meta"><span class="chip chip--tag">#музыка</span><span>9 декабря</span></div>
+        <h3>Где послушать Катю и Вову в праздничные дни</h3>
+        <p>Праздничная афиша: мессы, библиотека в Клифдене, вечер ирландских танцев в Уэстпорте и два концерта в аббатстве Кайлмор.</p>
+        <div class="post__foot"><span>1,25K просмотров</span></div>
+      </article>
+    </div>
+  </section>
+  <section class="section rule-top">
+    <div class="shell">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Темы</p>
+          <h2>Шесть рубрик вместо хаоса в ленте</h2>
+        </div>
+        <p>Каждая рубрика — отдельная страница с описанием, своей лентой и хронологией. Теги в Telegram раскладываются сюда автоматически.</p>
+      </div>
+      <div class="grid-3">
+        <a class="topic" href="#archive">
+          <span class="topic__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6 6 .5-4.6 3.9 1.5 5.9L12 15.7 6.9 18.9l1.5-5.9L3.8 9.1l6-.5z"/></svg></span>
+          <b>Ирландские традиции</b>
+          <span>Рождество и Самайн, ярмарки, церковные службы для пёселей и culchie shopping day.</span>
+          <em>48 постов</em>
+        </a>
+        <a class="topic" href="#archive">
+          <span class="topic__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4-2.5 6-5.6 6-9a6 6 0 1 0-12 0c0 3.4 2 6.5 6 9z"/><path d="M9 12h6M12 9v6"/></svg></span>
+          <b>Фольклор и легенды</b>
+          <span>Селки, крест святой Бригитте, иной мир и то, что осталось от него в повседневности.</span>
+          <em>31 пост</em>
+        </a>
+        <a class="topic" href="#archive">
+          <span class="topic__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg></span>
+          <b>Северные сияния</b>
+          <span>Астрономия, ясные ночи и охота за авророй: как мы ловим её из сада.</span>
+          <em>17 постов</em>
+        </a>
+        <a class="topic" href="#afisha">
+          <span class="topic__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span>
+          <b>Музыка и концерты</b>
+          <span>Арфа и гитара, сейшны в пабах, мессы и аббатство: афиша ищет нас сама.</span>
+          <em>26 постов</em>
+        </a>
+        <a class="topic" href="#archive">
+          <span class="topic__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 20V4"/><path d="M12 9h4M12 13h4"/></svg></span>
+          <b>Переезд и визы</b>
+          <span>PPS, ВНЖ, петиция и год ожидания для родных: всё, что мы прошли сами.</span>
+          <em>39 постов</em>
+        </a>
+        <a class="topic" href="#archive">
+          <span class="topic__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5 9 10l4 3.5 7.5-8"/><path d="M3 21h18"/></svg></span>
+          <b>Деревенский быт</b>
+          <span>Ветер 15 м/с, черепица на крыше, пауки в сарае и газон, который надо косить.</span>
+          <em>63 поста</em>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="shell">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow eyebrow--plain" style="color:var(--p-amber-2)">Серия · декабрь 2026</p>
+          <h2>Ирландский киноадвент</h2>
+        </div>
+        <p>Двадцать фильмов об Ирландии, по одному в день до Рождества. Вместе с сообществом авторов Lux Borealis — у серии своя страница, рейтинг и участие в розыгрыше.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start">
+        <ul class="ranks">
+          <li><b>19</b><strong>The Wind That Shakes the Barley</strong><span>«Ветер, который качает вереск», 2006</span></li>
+          <li><b>18</b><strong>The Quiet Girl / An Cailín Ciúin</strong><span>«Тихоня», 2022</span></li>
+          <li><b>17</b><strong>The Banshees of Inisherin</strong><span>«Банши Инишерина», 2022</span></li>
+          <li><b>16</b><strong>Once</strong><span>«Однажды», 2007</span></li>
+          <li><b>15</b><strong>Small Things Like These</strong><span>«Мелочи жизни», 2024</span></li>
+        </ul>
+        <div>
+          <div class="grid-3" style="gap:12px">
+            <div class="poster thumb--sea"><span>19</span></div>
+            <div class="poster thumb--heath"><span>18</span></div>
+            <div class="poster thumb--bog"><span>17</span></div>
+          </div>
+          <a class="btn btn--light" style="margin-top:22px" href="#post">Открыть всю серию</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section rule-top" id="events">
+    <div class="shell">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Афиша</p>
+          <h2>Где нас послушать</h2>
+        </div>
+        <p>Играем вместе: арфа и гитара. Афишу пополняем из постов канала — она же отдельная страница с прошедшими концертами.</p>
+      </div>
+      <div class="grid-3">
+        <div class="event">
+          <div class="event__date"><b>31</b><span>дек</span></div>
+          <div>
+            <h3>Новогодний концерт</h3>
+            <div class="where">Kylemore Abbey · Gallery Hall · 13:00</div>
+            <div class="row"><span class="chip chip--amber">Часовой концерт</span><span class="chip">Вход в аббатство</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="event__date"><b>06</b><span>янв</span></div>
+          <div>
+            <h3>Nollaig na mBan</h3>
+            <div class="where">Kylemore Abbey · Gallery Hall · 13:00</div>
+            <div class="row"><span class="chip chip--amber">Ирландское женское Рождество</span></div>
+          </div>
+        </div>
+        <div class="event event--past">
+          <div class="event__date"><b>14</b><span>дек</span></div>
+          <div>
+            <h3>Вечер ирландских танцев</h3>
+            <div class="where">Matt Molloy’s · Westport · 20:00</div>
+            <div class="row"><span class="chip">Прошло</span><span class="chip">€5</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule-top">
+    <div class="shell">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Два голоса</p>
+          <h2>Кто пишет этот канал</h2>
+        </div>
+        <p>В канале подписано, кто автор поста, — на сайте это фильтр: можно читать только Катю, только Вову или обоих.</p>
+      </div>
+      <div class="grid-2">
+        <div class="person">
+          <div class="person__face thumb--heath"><i>К</i></div>
+          <div class="person__body">
+            <span class="micro">Катя</span>
+            <h3>Гид, фолклорист, арфистка</h3>
+            <p>Лицензированный гид и член ассоциации ATGI, экскурсовод аббатства Кайлмор. Изучала ирландский язык и фольклор в Тринити Колледже, защитила диплом по ирландскому фольклору на филфаке МГУ. Автор книги «Ирландская культура смерти». Ведёт экскурсии и консультации по поездкам.</p>
+          </div>
+        </div>
+        <div class="person">
+          <div class="person__face thumb--night"><i>В</i></div>
+          <div class="person__body">
+            <span class="micro">Вова</span>
+            <h3>IT-специалист</h3>
+            <p>Пишет про переезд, работу и деревенскую технику — от ВНЖ и PPS-номера до черепицы, которую унёс ветер. Отвечает за техническую часть канала и выходит с Катей на сцену.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="subscribe">
+        <div>
+          <p class="eyebrow eyebrow--plain" style="color:var(--p-amber-2)">Пять лет дневника</p>
+          <h2>Читайте там, где удобно</h2>
+          <p>Канал живёт в Telegram. Сайт собирает то, что уже вышло: посты, серии, рубрики и афишу — с постоянными ссылками, поиском и RSS.</p>
+        </div>
+        <div class="ways">
+          <a class="btn btn--amber" href="https://t.me/irishvillage">Telegram</a>
+          <a class="btn btn--light" href="#archive">Архив постов</a>
+          <a class="btn btn--light" href="#afisha">Афиша</a>
+          <a class="btn btn--light" href="#ds">RSS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="shell foot__in">
+      <div>
+        <strong>Ирландия деревенская</strong><br>
+        Катя и Вова · Коннемара, графство Голуэй
+      </div>
+      <div>
+        Новость или сотрудничество<br>
+        <a href="https://t.me/irishvillage_contact_bot">@irishvillage_contact_bot</a>
+      </div>
+      <div>
+        <a href="#landing">Telegram</a> · <a href="#landing">Instagram</a> · <a href="#ds">RSS</a><br>
+        © 2026 · макет, не финальный запуск
+      </div>
+    </div>
+  </footer>
+
+</section>
+<section class="page" data-page="post">
+  <header class="top">
+    <div class="shell top__in">
+      <a class="logo" href="#landing">
+        <span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 10.2V20h13v-9.8"/><path d="M10 20v-5.4h4V20"/></svg></span>
+        <span class="logo__text"><b>Ирландия деревенская</b><span>страница поста</span></span>
+      </a>
+      <nav class="menu">
+        <a href="#archive">Все посты</a>
+        <a href="#archive">#визародным</a>
+        <a href="#afisha">Афиша</a>
+        <a href="#ds">Дизайн-система</a>
+      </nav>
+      <a class="btn btn--ghost" href="https://t.me/irishvillage">Открыть в Telegram</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="crumbs"><a href="#landing">Главная</a> → <a href="#archive">Темы</a> → <span>Виза родным</span></nav>
+
+    <article class="article">
+      <p class="eyebrow">#визародным · петиция P00064-26</p>
+      <h1>Проблему долгого ожидания ирландских виз обсудят в парламенте</h1>
+      <div class="article__meta">
+        <span>7 декабря 2026</span><span>·</span><span>2 041 просмотр</span><span>·</span><span>автор: Катя</span>
+        <span class="chip chip--tag" style="margin-left:auto">Читать 3 минуты</span>
+      </div>
+
+      <div class="article__body">
+        <p>Ещё весной мы подали петицию по поводу долгих сроков рассмотрения заявлений на ирландские визы и отсутствия прозрачности в этом процессе — в ирландский парламент, Oireachtas. Напомню: краткосрочные визы на посещение родственников при подаче через посольство Ирландии в Москве сейчас рассматривают около года, при этом три из четырёх заявлений получают отказы.</p>
+
+        <p>Не прошло и ста лет — полгода, — как мы получили письмо: уже завтра, 8 декабря, нашу петицию обсудят на открытом заседании парламентского комитета. Номер петиции — P00064-26, заседание начинается в 11:00 по ирландскому времени, трансляция открыта для всех.</p>
+
+        <div class="pull">Пока не знаем, к чему это приведёт, но очень интересно услышать, что думают по этому поводу в парламенте.</div>
+
+        <figure>
+          <div class="thumb thumb--night" style="aspect-ratio:16/9"></div>
+          <figcaption>Кадр-плейсхолдер: вместо превью встанет фото из поста, видео — отдельной карточкой с плеером.</figcaption>
+        </figure>
+
+        <h2>Что дальше</h2>
+        <p>Мы будем следить за заседанием и разберём результат в следующем посте. Если у вас похожая история — пишите в комментариях под постом в Telegram, мы собираем такие истории в отдельную подборку.</p>
+
+        <div class="reactions">
+          <span class="chip chip--amber">👍 184</span>
+          <span class="chip">🔥 41</span>
+          <span class="chip">❤️ 63</span>
+          <span class="btn btn--ghost" style="margin-left:auto">Обсудить в Telegram →</span>
+        </div>
+      </div>
+
+      <div class="next-in">
+        <p class="eyebrow">Ещё в этой рубрике</p>
+        <div class="grid-3" style="margin-top:16px">
+          <a class="post" href="#post"><span class="micro">12 ноября</span><h3>Год ожидания: как мы считали сроки</h3></a>
+          <a class="post" href="#post"><span class="micro">3 октября</span><h3>ВНЖ, PPS и три месяца, которые нельзя пропустить</h3></a>
+          <a class="post" href="#post"><span class="micro">18 сентября</span><h3>Что писать в петицию, чтобы её заметили</h3></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="page" data-page="archive">
+  <header class="top">
+    <div class="shell top__in">
+      <a class="logo" href="#landing">
+        <span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 10.2V20h13v-9.8"/><path d="M10 20v-5.4h4V20"/></svg></span>
+        <span class="logo__text"><b>Ирландия деревенская</b><span>рубрика · архив</span></span>
+      </a>
+      <nav class="menu">
+        <a href="#landing">Главная</a><a href="#post">Пост</a><a href="#afisha">Афиша</a><a href="#ds">Дизайн-система</a>
+      </nav>
+      <a class="btn btn--ghost" href="#ds">RSS</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="crumbs"><a href="#landing">Главная</a> → <span>Темы</span> → Архив постов</nav>
+
+    <div class="section__head" style="margin-top:34px">
+      <div>
+        <p class="eyebrow">Рубрика</p>
+        <h2 style="font-size:clamp(32px,4vw,46px)">Ирландские традиции</h2>
+      </div>
+      <p>48 постов · с февраля 2021 · Рождество и Самайн, ярмарки, местные обычаи и то, что ирландцы делают «потому что всегда так делали».</p>
+    </div>
+
+    <div class="archive__bar">
+      <span class="chip chip--active">Все темы</span>
+      <span class="chip">Кинематограф</span>
+      <span class="chip">Музыка</span>
+      <span class="chip">Язык</span>
+      <span class="chip">Еда</span>
+      <span class="chip" style="margin-left:auto">Сначала новые ↓</span>
+    </div>
+
+    <div class="grid-3">
+      <a class="post" href="#post"><div class="thumb thumb--moss" style="aspect-ratio:16/10"></div><div class="post__meta"><span class="chip chip--tag">#полезное</span><span>8 декабря</span></div><h3>Как бесплатно попасть на ярмарку Gifted в 2027 году</h3><p>Ярмарка ремёсел в RDS и лайфхак с приглашением на следующий год.</p><div class="post__foot"><span>1,42K просмотров</span></div></a>
+      <a class="post" href="#post"><div class="thumb thumb--bog" style="aspect-ratio:16/10"></div><div class="post__meta"><span class="chip chip--tag">#традиции</span><span>6 декабря</span></div><h3>Ирландские рождественские традиции: Culchie Shopping day</h3><p>Зачем деревенские едут за подарками в город именно в этот день.</p><div class="post__foot"><span>1,46K просмотров</span></div></a>
+      <a class="post" href="#post"><div class="thumb thumb--heath" style="aspect-ratio:16/10"></div><div class="post__meta"><span class="chip chip--tag">#традиции</span><span>3 декабря</span></div><h3>Mince Pie, Christmas crackers и Santa mail</h3><p>Три традиции, без которых ирландское Рождество не считается состоявшимся.</p><div class="post__foot"><span>1,35K просмотров</span></div></a>
+      <a class="post" href="#post"><div class="thumb thumb--sea" style="aspect-ratio:16/10"></div><div class="post__meta"><span class="chip chip--tag">#музыка</span><span>30 ноября</span></div><h3>Christmas Eve Busk: как улица собирает миллион евро</h3><p>Боно, Шинед О’Коннор и другие музыканты в сочельник в центре Дублина.</p><div class="post__foot"><span>1,19K просмотров</span></div></a>
+      <a class="post" href="#post"><div class="thumb thumb--dawn" style="aspect-ratio:16/10"></div><div class="post__meta"><span class="chip chip--tag">#фольклор</span><span>1 февраля</span></div><h3>Крест святой Бригитте и конец зимы</h3><p>Плетём крест из местной травы и оставляем его за порогом на ночь.</p><div class="post__foot"><span>1,07K просмотров</span></div></a>
+      <a class="post" href="#post"><div class="thumb thumb--night" style="aspect-ratio:16/10"></div><div class="post__meta"><span class="chip chip--tag">#традиции</span><span>27 декабря</span></div><h3>Церковная служба для пёселей</h3><p>Да, в Ирландии благословляют не только людей — и это самое милое событие года.</p><div class="post__foot"><span>1,51K просмотров</span></div></a>
+    </div>
+
+    <nav class="pager"><a aria-current="page">1</a><a>2</a><a>3</a><a>4</a><a>5</a><span class="small">…</span><a>12</a><a>→</a></nav>
+  </div>
+</section>
+<section class="page" data-page="afisha">
+  <header class="top">
+    <div class="shell top__in">
+      <a class="logo" href="#landing">
+        <span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 10.2V20h13v-9.8"/><path d="M10 20v-5.4h4V20"/></svg></span>
+        <span class="logo__text"><b>Ирландия деревенская</b><span>афиша концертов</span></span>
+      </a>
+      <nav class="menu">
+        <a href="#landing">Главная</a><a href="#post">Пост</a><a href="#archive">Рубрика</a><a href="#ds">Дизайн-система</a>
+      </nav>
+      <a class="btn btn--amber" href="https://t.me/irishvillage">Пригласить на концерт</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="crumbs"><a href="#landing">Главная</a> → <span>Афиша</span></nav>
+
+    <div class="section__head" style="margin-top:34px">
+      <div>
+        <p class="eyebrow">Афиша · декабрь 2026 — январь 2027</p>
+        <h2 style="font-size:clamp(32px,4vw,46px)">Играем арфу и гитару</h2>
+      </div>
+      <p>Мессы, библиотеки, пабы и аббатство Кайлмор. Часть концертов бесплатная, часть — по входному билету площадки.</p>
+    </div>
+
+    <div class="grid-2" style="gap:18px">
+      <div class="event">
+        <div class="event__date"><b>31</b><span>дек</span></div>
+        <div><h3>Новогодний концерт</h3><div class="where">Kylemore Abbey · Gallery Hall · 13:00 · оплачивается вход в аббатство</div><div class="row"><span class="chip chip--amber">Час музыки</span><span class="chip">Вместе с Вовой</span></div></div>
+      </div>
+      <div class="event">
+        <div class="event__date"><b>06</b><span>янв</span></div>
+        <div><h3>Nollaig na mBan</h3><div class="where">Kylemore Abbey · Gallery Hall · 13:00 · ирландское женское Рождество</div><div class="row"><span class="chip chip--amber">Час музыки</span><span class="chip">Вместе с Вовой</span></div></div>
+      </div>
+      <div class="event event--past">
+        <div class="event__date"><b>24</b><span>дек</span></div>
+        <div><h3>Рождественская месса</h3><div class="where">Our Lady of the Wayside Church · Creeragh · 18:30</div><div class="row"><span class="chip">Прошло</span></div></div>
+      </div>
+      <div class="event event--past">
+        <div class="event__date"><b>14</b><span>дек</span></div>
+        <div><h3>Вечер ирландских танцев и музыки</h3><div class="where">Matt Molloy’s · Westport · 20:00</div><div class="row"><span class="chip">Прошло</span><span class="chip">€5</span></div></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:44px">
+      <div class="post">
+        <span class="micro">Хотите концерт у себя</span>
+        <h3>Приглашаем играть у вас</h3>
+        <p>Свадьба, паб, деревенский фестиваль или вечер в библиотеке: арфа и гитара, ирландская и рождественская музыка. Напишите нам — соберём программу под площадку.</p>
+        <div class="hero__actions" style="margin-top:6px"><a class="btn" href="https://t.me/irishvillage_contact_bot">Написать в бот</a></div>
+      </div>
+      <div class="post">
+        <span class="micro">Экскурсии</span>
+        <h3>Катя возит по Коннемаре</h3>
+        <p>Индивидуальные экскурсии по западу Ирландии и консультации по планированию поездки: аббатство Кайлмор, горы, побережье и места, куда не заезжают автобусы.</p>
+        <div class="hero__actions" style="margin-top:6px"><a class="btn btn--ghost" href="#landing">Оставить запрос</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="page" data-page="ds">
+  <header class="top">
+    <div class="shell top__in">
+      <a class="logo" href="#landing">
+        <span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 10.2V20h13v-9.8"/><path d="M10 20v-5.4h4V20"/></svg></span>
+        <span class="logo__text"><b>Дизайн-система</b><span>Ирландия деревенская · v1</span></span>
+      </a>
+      <nav class="menu"><a href="#landing">Лендинг</a><a href="#post">Пост</a><a href="#archive">Рубрика</a><a href="#afisha">Афиша</a></nav>
+      <a class="btn btn--ghost" href="#landing">Смотреть лендинг</a>
+    </div>
+  </header>
+
+  <div class="shell ds">
+    <p class="eyebrow">Направление: атлантический дневник</p>
+    <h1>Система, по которой собран сайт</h1>
+    <p class="lede" style="max-width:70ch;margin-top:18px">Глубокий петроль — цвет атлантической воды и шифера, торфяной янтарь — свет из окна и лампы в пабе, вереск и мох — холмы и сияние. Заголовки — серифом, как подпись в дневнике; интерфейс — шрифтом без засечек, чтобы читалось в телефоне. Один акцент, одна шкала, три радиуса.</p>
+
+    <div class="ds__grid">
+      <nav class="ds__nav">
+        <a href="#ds-color">01 Цвет</a>
+        <a href="#ds-type">02 Типографика</a>
+        <a href="#ds-space">03 Шаг и радиусы</a>
+        <a href="#ds-comp">04 Компоненты</a>
+        <a href="#ds-pages">05 Карта экранов</a>
+        <a href="#ds-rules">06 Правила</a>
+      </nav>
+
+      <div>
+        <div class="ds__block" id="ds-color">
+          <h2>01 · Цвет</h2>
+          <p>Девять токенов. Петроль — бренд и фон тёмных секций, янтарь — акцент (ссылки, CTA, метки), вереск и мох — только в градиентах и обложках. Аврора — единственный градиент в системе: тонкая полоса-разделитель и подсветка тёмных секций.</p>
+          <div class="swatches">
+            <div class="swatch"><i style="background:#0F3B41"></i><div><b>Петроль</b><code>--p-petrol</code><span>бренд, тёмные секции</span></div></div>
+            <div class="swatch"><i style="background:#08262B"></i><div><b>Атлантика</b><code>--p-petrol-2</code><span>фоны, футер</span></div></div>
+            <div class="swatch"><i style="background:#1E5560"></i><div><b>Мелководье</b><code>--p-petrol-3</code><span>ховеры, ссылки</span></div></div>
+            <div class="swatch"><i style="background:#C97B2C"></i><div><b>Торфяной янтарь</b><code>--p-amber</code><span>акцент, CTA</span></div></div>
+            <div class="swatch"><i style="background:#F7E6D2"></i><div><b>Свет лампы</b><code>--p-amber-3</code><span>подложки меток</span></div></div>
+            <div class="swatch"><i style="background:#6E5A93"></i><div><b>Вереск</b><code>--p-heather</code><span>градиенты, обложки</span></div></div>
+            <div class="swatch"><i style="background:#5E6B48"></i><div><b>Мох</b><code>--p-moss</code><span>теги, природа</span></div></div>
+            <div class="swatch"><i style="background:#F4EFE6"></i><div><b>Известняк</b><code>--p-stone</code><span>фон страниц</span></div></div>
+            <div class="swatch"><i style="background:#161A19"></i><div><b>Чернила</b><code>--p-ink</code><span>текст</span></div></div>
+            <div class="swatch"><i style="background:linear-gradient(90deg,#5E6B48,#3F8A86,#1E5560,#6E5A93)"></i><div><b>Аврора</b><code>--p-aurora</code><span>разделители, подсветка</span></div></div>
+            <div class="swatch"><i style="background:#FFFDF9"></i><div><b>Бумага</b><code>--p-white</code><span>карточки</span></div></div>
+            <div class="swatch"><i style="background:#5C6663"></i><div><b>Приглушённый</b><code>--p-muted</code><span>второй текст</span></div></div>
+          </div>
+        </div>
+
+        <div class="ds__block" id="ds-type">
+          <h2>02 · Типографика</h2>
+          <p>Lora для заголовков: у неё есть кириллица и спокойная дневниковая интонация. Inter для интерфейса и текста. Оверлайны — Inter капслоком с разрядкой 0,2 em, как подпись на конверте.</p>
+          <div class="demo-box">
+            <div class="type-row"><span class="micro">Display · 78/1.08</span><span class="display" style="font-size:56px">Ирландия деревенская</span></div>
+            <div class="type-row"><span class="micro">H1 · 52</span><span class="display" style="font-size:40px">Проблему виз обсудят в парламенте</span></div>
+            <div class="type-row"><span class="micro">H2 · 40</span><span class="display" style="font-size:30px">Где нас послушать</span></div>
+            <div class="type-row"><span class="micro">H3 · 21</span><span class="display" style="font-size:21px">Ирландский киноадвент</span></div>
+            <div class="type-row"><span class="micro">Lede · 19</span><span style="font-size:19px">Катя и Вова: экскурсовод и IT-специалист, которые променяли город на домик в горах.</span></div>
+            <div class="type-row"><span class="micro">Body · 17/1.68</span><span>Краткосрочные визы на посещение родственников рассматривают около года, три из четырёх заявлений получают отказы.</span></div>
+            <div class="type-row"><span class="micro">Small · 14</span><span class="small">2 041 просмотр · обсуждение в Telegram</span></div>
+            <div class="type-row" style="border:0"><span class="micro">Overline · 11.5</span><span class="eyebrow eyebrow--plain">53°33′ с. ш. · Атлантика</span></div>
+          </div>
+        </div>
+
+        <div class="ds__block" id="ds-space">
+          <h2>03 · Шаг и радиусы</h2>
+          <p>Шаг кратен 4: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72 · 96. Вертикальный ритм секций — 72, внутри карточек — 24. Радиусов три: 4 у мелких плашек, 12 у карточек и обложек, 22 у больших панелей, плюс пилюля для кнопок и чипов.</p>
+          <div class="space-row">
+            <div><i style="width:8px;height:8px"></i>8</div>
+            <div><i style="width:12px;height:12px"></i>12</div>
+            <div><i style="width:16px;height:16px"></i>16</div>
+            <div><i style="width:24px;height:24px"></i>24</div>
+            <div><i style="width:32px;height:32px"></i>32</div>
+            <div><i style="width:48px;height:48px"></i>48</div>
+            <div><i style="width:72px;height:72px"></i>72</div>
+          </div>
+          <div class="radii">
+            <div><i style="border-radius:4px"></i>4 · мелкое</div>
+            <div><i style="border-radius:12px"></i>12 · карточка</div>
+            <div><i style="border-radius:22px"></i>22 · панель</div>
+            <div><i style="border-radius:999px"></i>999 · пилюля</div>
+          </div>
+        </div>
+
+        <div class="ds__block" id="ds-comp">
+          <h2>04 · Компоненты</h2>
+          <p>Кнопки, чипы, карточка поста, событие афиши, тема, обложка, цитата. Все построены на токенах: смена палитры — правка одного блока в :root.</p>
+          <div class="demo-box">
+            <div class="stack" style="margin-bottom:22px">
+              <a class="btn" href="#ds-comp">Основная</a>
+              <a class="btn btn--amber" href="#ds-comp">Акцентная</a>
+              <a class="btn btn--ghost" href="#ds-comp">Призрачная</a>
+            </div>
+            <div class="stack" style="margin-bottom:22px">
+              <span class="chip chip--active">Активный</span>
+              <span class="chip">Обычный</span>
+              <span class="chip chip--tag">#фольклор</span>
+              <span class="chip chip--amber">Часовой концерт</span>
+            </div>
+            <div class="stack">
+              <span class="thumb thumb--dawn" style="width:132px;aspect-ratio:4/3"></span>
+              <span class="thumb thumb--sea" style="width:132px;aspect-ratio:4/3"></span>
+              <span class="thumb thumb--bog" style="width:132px;aspect-ratio:4/3"></span>
+              <span class="thumb thumb--heath" style="width:132px;aspect-ratio:4/3"></span>
+              <span class="thumb thumb--night" style="width:132px;aspect-ratio:4/3"></span>
+              <span class="thumb thumb--moss" style="width:132px;aspect-ratio:4/3"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds__block" id="ds-pages">
+          <h2>05 · Карта экранов</h2>
+          <p>Лендинг, страница поста, рубрика с архивом и фильтрами, афиша с прошедшими концертами. Дальше по этой же системе: страница серии (киноадвент с рейтингом), страница «Кто мы», поиск, RSS-лента и страница экскурсий.</p>
+          <div class="grid-4">
+            <a class="post" href="#landing"><span class="micro">01</span><h3>Лендинг</h3></a>
+            <a class="post" href="#post"><span class="micro">02</span><h3>Пост</h3></a>
+            <a class="post" href="#archive"><span class="micro">03</span><h3>Рубрика / архив</h3></a>
+            <a class="post" href="#afisha"><span class="micro">04</span><h3>Афиша</h3></a>
+          </div>
+        </div>
+
+        <div class="ds__block" id="ds-rules">
+          <h2>06 · Правила</h2>
+          <p>Один акцент на экран. Никаких клеверов, радуг и золотых рамок — Ирландия здесь не сувенирная лавка. Аврора появляется редко и тонко. Любая цифра на сайте приходит из данных канала, а не из головы. Фото — тёплые и честные, без фильтров «инстаграм-осень».</p>
+          <div class="stack" style="margin-top:18px">
+            <span class="chip chip--amber">Токен вместо хардкода</span>
+            <span class="chip chip--amber">Сериф для смысла, sans для интерфейса</span>
+            <span class="chip chip--amber">Контраст не ниже AA</span>
+            <span class="chip chip--amber">Радиусы: 4 / 12 / 22</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+  /* Роутер витрины: экраны переключаются по хешу */
+  const pages = [...document.querySelectorAll('.page')];
+  const links = [...document.querySelectorAll('.switcher nav a')];
+  const allowed = pages.map(p => p.dataset.page);
+  function go() {
+    const id = (location.hash || '#landing').slice(1);
+    const name = allowed.includes(id) ? id : 'landing';
+    pages.forEach(p => p.classList.toggle('is-on', p.dataset.page === name));
+    links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + name)));
+    window.scrollTo({ top: 0 });
+  }
+  addEventListener('hashchange', go);
+  go();
+</script>
+</body>
+</html>

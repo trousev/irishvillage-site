@@ -1,0 +1,19 @@
+</main>
+
+<script>
+  /* Роутер витрины: экраны переключаются по хешу */
+  const pages = [...document.querySelectorAll('.page')];
+  const links = [...document.querySelectorAll('.switcher nav a')];
+  const allowed = pages.map(p => p.dataset.page);
+  function go() {
+    const id = (location.hash || '#landing').slice(1);
+    const name = allowed.includes(id) ? id : 'landing';
+    pages.forEach(p => p.classList.toggle('is-on', p.dataset.page === name));
+    links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + name)));
+    window.scrollTo({ top: 0 });
+  }
+  addEventListener('hashchange', go);
+  go();
+</script>
+</body>
+</html>
