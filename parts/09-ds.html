@@ -13,7 +13,7 @@
   <div class="shell ds">
     <p class="eyebrow">Направление: атлантический дневник</p>
     <h1>Система, по которой собран сайт</h1>
-    <p class="lede" style="max-width:70ch;margin-top:18px">Глубокий петроль — цвет атлантической воды и шифера, торфяной янтарь — свет из окна и лампы в пабе, вереск и мох — холмы и сияние. Заголовки — серифом, как подпись в дневнике; интерфейс — шрифтом без засечек, чтобы читалось в телефоне. Один акцент, одна шкала, три радиуса.</p>
+    <p class="lede" style="max-width:70ch;margin-top:18px">Палитра взята из Коннемары: тёмно-зелёный лес и ночная хвоя, рыжий папоротник и лисий хвост, коричневая глина и торф, светлая листва и мох. Рыжий — единственный акцент: кнопки, метки, ссылки. Разделители — веточка вереска с плющом, нарисованная линией, а не рамочка. Заголовки — серифом, как подпись в дневнике; интерфейс — шрифтом без засечек, чтобы читалось в телефоне.</p>
 
     <div class="ds__grid">
       <nav class="ds__nav">
@@ -22,26 +22,27 @@
         <a href="#ds-space">03 Шаг и радиусы</a>
         <a href="#ds-comp">04 Компоненты</a>
         <a href="#ds-pages">05 Карта экранов</a>
+        <a href="#ds-orn">07 Орнамент</a>
         <a href="#ds-rules">06 Правила</a>
       </nav>
 
       <div>
         <div class="ds__block" id="ds-color">
           <h2>01 · Цвет</h2>
-          <p>Девять токенов. Петроль — бренд и фон тёмных секций, янтарь — акцент (ссылки, CTA, метки), вереск и мох — только в градиентах и обложках. Аврора — единственный градиент в системе: тонкая полоса-разделитель и подсветка тёмных секций.</p>
+          <p>Двенадцать токенов. Тёмно-зелёный держит бренд и тёмные секции, рыжий работает акцентом, коричневые — для тёплых блоков и дерева, зелёная листва и мох — орнамент и градиенты. «Вересковая нить» — единственный градиент в системе: тонкая полоса-разделитель и подсветка.</p>
           <div class="swatches">
-            <div class="swatch"><i style="background:#0F3B41"></i><div><b>Петроль</b><code>--p-petrol</code><span>бренд, тёмные секции</span></div></div>
-            <div class="swatch"><i style="background:#08262B"></i><div><b>Атлантика</b><code>--p-petrol-2</code><span>фоны, футер</span></div></div>
-            <div class="swatch"><i style="background:#1E5560"></i><div><b>Мелководье</b><code>--p-petrol-3</code><span>ховеры, ссылки</span></div></div>
-            <div class="swatch"><i style="background:#C97B2C"></i><div><b>Торфяной янтарь</b><code>--p-amber</code><span>акцент, CTA</span></div></div>
-            <div class="swatch"><i style="background:#F7E6D2"></i><div><b>Свет лампы</b><code>--p-amber-3</code><span>подложки меток</span></div></div>
-            <div class="swatch"><i style="background:#6E5A93"></i><div><b>Вереск</b><code>--p-heather</code><span>градиенты, обложки</span></div></div>
-            <div class="swatch"><i style="background:#5E6B48"></i><div><b>Мох</b><code>--p-moss</code><span>теги, природа</span></div></div>
-            <div class="swatch"><i style="background:#F4EFE6"></i><div><b>Известняк</b><code>--p-stone</code><span>фон страниц</span></div></div>
-            <div class="swatch"><i style="background:#161A19"></i><div><b>Чернила</b><code>--p-ink</code><span>текст</span></div></div>
-            <div class="swatch"><i style="background:linear-gradient(90deg,#5E6B48,#3F8A86,#1E5560,#6E5A93)"></i><div><b>Аврора</b><code>--p-aurora</code><span>разделители, подсветка</span></div></div>
-            <div class="swatch"><i style="background:#FFFDF9"></i><div><b>Бумага</b><code>--p-white</code><span>карточки</span></div></div>
-            <div class="swatch"><i style="background:#5C6663"></i><div><b>Приглушённый</b><code>--p-muted</code><span>второй текст</span></div></div>
+            <div class="swatch"><i style="background:#14301F"></i><div><b>Лесная зелень</b><code>--p-forest</code><span>бренд, тёмные секции</span></div></div>
+            <div class="swatch"><i style="background:#0B2115"></i><div><b>Ночная хвоя</b><code>--p-forest-2</code><span>фоны, футер</span></div></div>
+            <div class="swatch"><i style="background:#245239"></i><div><b>Молодой папоротник</b><code>--p-forest-3</code><span>ховеры, ссылки</span></div></div>
+            <div class="swatch"><i style="background:#B4541F"></i><div><b>Рыжий</b><code>--p-rust</code><span>акцент, CTA</span></div></div>
+            <div class="swatch"><i style="background:#E0A165"></i><div><b>Сухая трава</b><code>--p-rust-2</code><span>акцент на тёмном</span></div></div>
+            <div class="swatch"><i style="background:#F7E7D5"></i><div><b>Овсяное</b><code>--p-rust-3</code><span>подложки меток</span></div></div>
+            <div class="swatch"><i style="background:#6C8F3F"></i><div><b>Листва</b><code>--p-leaf</code><span>иконки, градиенты</span></div></div>
+            <div class="swatch"><i style="background:#5B7A3A"></i><div><b>Мох</b><code>--p-moss</code><span>орнамент, теги</span></div></div>
+            <div class="swatch"><i style="background:#7A5334"></i><div><b>Глина</b><code>--p-clay</code><span>дерево, тёплые блоки</span></div></div>
+            <div class="swatch"><i style="background:#3B2A1A"></i><div><b>Торф</b><code>--p-peat</code><span>глубокие тени</span></div></div>
+            <div class="swatch"><i style="background:#F5F0E4"></i><div><b>Известняк</b><code>--p-stone</code><span>фон страницы</span></div></div>
+            <div class="swatch"><i style="background:linear-gradient(90deg,#245239,#5B7A3A,#B4541F)"></i><div><b>Вересковая нить</b><code>--p-sprig</code><span>разделители, орнамент</span></div></div>
           </div>
         </div>
 
@@ -82,26 +83,32 @@
 
         <div class="ds__block" id="ds-comp">
           <h2>04 · Компоненты</h2>
-          <p>Кнопки, чипы, карточка поста, событие афиши, тема, обложка, цитата. Все построены на токенах: смена палитры — правка одного блока в :root.</p>
+          <p>Кнопки, чипы, карточка поста, событие афиши, тема, обложка, цитата, кружок с фотографией авторов, разделитель-веточка. Все построены на токенах: смена палитры — правка одного блока в :root.</p>
           <div class="demo-box">
             <div class="stack" style="margin-bottom:22px">
               <a class="btn" href="#ds-comp">Основная</a>
-              <a class="btn btn--amber" href="#ds-comp">Акцентная</a>
+              <a class="btn btn--rust" href="#ds-comp">Акцентная</a>
               <a class="btn btn--ghost" href="#ds-comp">Призрачная</a>
             </div>
             <div class="stack" style="margin-bottom:22px">
               <span class="chip chip--active">Активный</span>
               <span class="chip">Обычный</span>
               <span class="chip chip--tag">#фольклор</span>
-              <span class="chip chip--amber">Часовой концерт</span>
+              <span class="chip chip--rust">Часовой концерт</span>
             </div>
             <div class="stack">
-              <span class="thumb thumb--dawn" style="width:132px;aspect-ratio:4/3"></span>
-              <span class="thumb thumb--sea" style="width:132px;aspect-ratio:4/3"></span>
-              <span class="thumb thumb--bog" style="width:132px;aspect-ratio:4/3"></span>
-              <span class="thumb thumb--heath" style="width:132px;aspect-ratio:4/3"></span>
-              <span class="thumb thumb--night" style="width:132px;aspect-ratio:4/3"></span>
-              <span class="thumb thumb--moss" style="width:132px;aspect-ratio:4/3"></span>
+              <figure class="thumb thumb--4x3" style="width:132px;margin:0"><img src="photos/heather.jpg" alt="Вереск в снегу"></figure>
+              <figure class="thumb thumb--4x3" style="width:132px;margin:0"><img src="photos/session.jpg" alt="Сессия в пабе"></figure>
+              <figure class="thumb thumb--4x3" style="width:132px;margin:0"><img src="photos/harp.jpg" alt="Арфа"></figure>
+              <figure class="thumb thumb--4x3" style="width:132px;margin:0"><img src="photos/mountains.jpg" alt="Горы"></figure>
+              <figure class="thumb thumb--4x3" style="width:132px;margin:0"><img src="photos/wrens-day.jpg" alt="День крапивника"></figure>
+              <figure class="thumb thumb--4x3" style="width:132px;margin:0"><img src="photos/night-road.jpg" alt="Ночная дорога"></figure>
+            </div>
+            <div class="stack" style="margin-top:22px;align-items:center">
+              <div class="avatar-circle" style="position:static">
+                <img src="photos/hillside.jpg" alt="Катя и Вова">
+                <span><b>Катя и Вова</b><span>кружок с фотографией авторов</span></span>
+              </div>
             </div>
           </div>
         </div>
@@ -117,14 +124,25 @@
           </div>
         </div>
 
+
+        <div class="ds__block" id="ds-orn">
+          <h2>07 · Орнамент</h2>
+          <p>Веточка вереска с плющом — единственное украшение в системе. Рисуется линией (SVG 232×30), листья — мох и листва, бутоны — рыжий. Ставится между крупными секциями: обычная нить на светлом, светлая — на тёмном. Полоса <code>.sprig-band</code> — тот же мотив, повторённый тайлом, для тонких полос.</p>
+          <div class="divider divider--loose"><svg class="sprig" viewBox="0 0 232 30" fill="none" aria-hidden="true"><path d="M4 16c22-9 38 8 58 0s38-9 58 0 38 9 58 0c14-6 28-6 46-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".7"/><path d="M34 13c7-6 16-5 19 1-7 5-15 5-19-1z" fill="#6C8F3F"/><path d="M62 18c-7-6-16-5-19 1 7 5 15 5 19-1z" fill="#5B7A3A"/><path d="M96 12c8-6 17-4 19 2-8 4-16 4-19-2z" fill="#6C8F3F"/><path d="M126 19c-8-6-17-4-19 2 8 4 16 4 19-2z" fill="#5B7A3A"/><path d="M158 12c8-6 17-4 19 2-8 4-16 4-19-2z" fill="#6C8F3F"/><path d="M150 6c-2-7 4-12 10-11 1 7-4 12-10 11z" fill="#B4541F" opacity=".85"/><circle cx="80" cy="15" r="2" fill="#B4541F"/><circle cx="112" cy="15" r="1.7" fill="#B4541F" opacity=".8"/><circle cx="186" cy="13" r="2" fill="#B4541F"/><path d="M204 12c9-7 19-3 20 4-9 3-18 2-20-4z" fill="#5B7A3A"/></svg></div>
+          <hr class="sprig-band">
+          <div class="dark" style="border-radius:var(--p-r-3);padding:6px 26px;margin-top:22px">
+            <div class="divider divider--dark divider--loose"><svg class="sprig" viewBox="0 0 232 30" fill="none" aria-hidden="true"><path d="M4 16c22-9 38 8 58 0s38-9 58 0 38 9 58 0c14-6 28-6 46-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".7"/><path d="M34 13c7-6 16-5 19 1-7 5-15 5-19-1z" fill="#6C8F3F"/><path d="M62 18c-7-6-16-5-19 1 7 5 15 5 19-1z" fill="#5B7A3A"/><path d="M96 12c8-6 17-4 19 2-8 4-16 4-19-2z" fill="#6C8F3F"/><path d="M126 19c-8-6-17-4-19 2 8 4 16 4 19-2z" fill="#5B7A3A"/><path d="M158 12c8-6 17-4 19 2-8 4-16 4-19-2z" fill="#6C8F3F"/><path d="M150 6c-2-7 4-12 10-11 1 7-4 12-10 11z" fill="#B4541F" opacity=".85"/><circle cx="80" cy="15" r="2" fill="#B4541F"/><circle cx="112" cy="15" r="1.7" fill="#B4541F" opacity=".8"/><circle cx="186" cy="13" r="2" fill="#B4541F"/><path d="M204 12c9-7 19-3 20 4-9 3-18 2-20-4z" fill="#5B7A3A"/></svg></div>
+          </div>
+        </div>
+
         <div class="ds__block" id="ds-rules">
           <h2>06 · Правила</h2>
-          <p>Один акцент на экран. Никаких клеверов, радуг и золотых рамок — Ирландия здесь не сувенирная лавка. Аврора появляется редко и тонко. Любая цифра на сайте приходит из данных канала, а не из головы. Фото — тёплые и честные, без фильтров «инстаграм-осень».</p>
+          <p>Один акцент на экран: рыжий ни с чем не соревнуется. Веточка вереска появляется между секциями, а не в каждой карточке. Любая цифра на сайте приходит из данных канала, а не из головы. Фотографии — настоящие, из канала; если кадр слабый, он не растягивается на весь экран, а живёт маленьким.</p>
           <div class="stack" style="margin-top:18px">
-            <span class="chip chip--amber">Токен вместо хардкода</span>
-            <span class="chip chip--amber">Сериф для смысла, sans для интерфейса</span>
-            <span class="chip chip--amber">Контраст не ниже AA</span>
-            <span class="chip chip--amber">Радиусы: 4 / 12 / 22</span>
+            <span class="chip chip--rust">Токен вместо хардкода</span>
+            <span class="chip chip--rust">Сериф для смысла, sans для интерфейса</span>
+            <span class="chip chip--rust">Контраст не ниже AA</span>
+            <span class="chip chip--rust">Радиусы: 4 / 12 / 22</span>
           </div>
         </div>
       </div>
